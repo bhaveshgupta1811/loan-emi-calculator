@@ -4,12 +4,16 @@ import { NumberField } from './NumberField'
 import { ResultSummary } from './ResultSummary'
 import { buildSchedule, calculateEmi } from '../lib/emi'
 import {
+  clampToField,
   describeRange,
+  describeValue,
+  fieldBounds,
   hasErrors,
   tenureFieldFor,
   toNumber,
   toTenureMonths,
   validateLoanForm,
+  type FieldName,
   type TenureUnit,
 } from '../lib/validation'
 
@@ -82,6 +86,15 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
 
   const errorFor = (field: NumericField) => (touched[field] ? errors[field] : null)
 
+  const rangeFor = (field: FieldName, rawValue: string) => {
+    const sliderValue = clampToField(field, toNumber(rawValue))
+    return {
+      ...fieldBounds(field),
+      sliderValue,
+      valueText: describeValue(field, sliderValue),
+    }
+  }
+
   return (
     <section className={['calculator', className].filter(Boolean).join(' ')}>
       <form className="calculator__form" onSubmit={(event) => event.preventDefault()} noValidate>
@@ -93,6 +106,7 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
           hint={describeRange('amount')}
           value={values.amount}
           error={errorFor('amount')}
+          range={rangeFor('amount', values.amount)}
           onChange={setField('amount')}
           onBlur={markTouched('amount')}
         />
@@ -105,6 +119,7 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
           hint={describeRange('rate')}
           value={values.rate}
           error={errorFor('rate')}
+          range={rangeFor('rate', values.rate)}
           onChange={setField('rate')}
           onBlur={markTouched('rate')}
         />
@@ -118,6 +133,7 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
             hint={describeRange(tenureFieldFor(values.tenureUnit))}
             value={values.tenure}
             error={errorFor('tenure')}
+            range={rangeFor(tenureFieldFor(values.tenureUnit), values.tenure)}
             onChange={setField('tenure')}
             onBlur={markTouched('tenure')}
           />

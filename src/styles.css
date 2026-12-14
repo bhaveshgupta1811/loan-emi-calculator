@@ -199,6 +199,13 @@ p {
   box-shadow: 0 0 0 3px rgb(179 38 30 / 12%);
 }
 
+.field__slider {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--c-accent);
+  cursor: pointer;
+}
+
 .field__hint {
   font-size: 0.8125rem;
   color: var(--c-text-muted);

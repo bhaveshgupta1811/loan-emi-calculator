@@ -14,6 +14,7 @@ type FieldRule = {
   label: string
   min: number
   max: number
+  step: number
   integer: boolean
   describe: (value: number) => string
 }
@@ -23,6 +24,7 @@ const FIELD_RULES: Record<FieldName, FieldRule> = {
     label: 'Loan amount',
     min: 1_000,
     max: 100_000_000,
+    step: 1_000,
     integer: false,
     describe: (value) => formatCurrencyWhole(value),
   },
@@ -30,6 +32,7 @@ const FIELD_RULES: Record<FieldName, FieldRule> = {
     label: 'Interest rate',
     min: 0,
     max: 50,
+    step: 0.1,
     integer: false,
     describe: (value) => `${value}%`,
   },
@@ -37,6 +40,7 @@ const FIELD_RULES: Record<FieldName, FieldRule> = {
     label: 'Loan tenure',
     min: 1,
     max: 30,
+    step: 0.5,
     integer: false,
     describe: (value) => `${value} ${value === 1 ? 'year' : 'years'}`,
   },
@@ -44,6 +48,7 @@ const FIELD_RULES: Record<FieldName, FieldRule> = {
     label: 'Loan tenure',
     min: 1,
     max: 360,
+    step: 1,
     integer: true,
     describe: (value) => `${value} ${value === 1 ? 'month' : 'months'}`,
   },
@@ -63,6 +68,21 @@ export function tenureFieldFor(unit: TenureUnit): FieldName {
 export function describeRange(field: FieldName): string {
   const rule = FIELD_RULES[field]
   return `${rule.describe(rule.min)} to ${rule.describe(rule.max)}`
+}
+
+export function describeValue(field: FieldName, value: number): string {
+  return FIELD_RULES[field].describe(value)
+}
+
+export function fieldBounds(field: FieldName): { min: number; max: number; step: number } {
+  const { min, max, step } = FIELD_RULES[field]
+  return { min, max, step }
+}
+
+export function clampToField(field: FieldName, value: number): number {
+  const { min, max } = FIELD_RULES[field]
+  if (!Number.isFinite(value)) return min
+  return Math.min(Math.max(value, min), max)
 }
 
 export function validateField(field: FieldName, rawValue: string): string | null {

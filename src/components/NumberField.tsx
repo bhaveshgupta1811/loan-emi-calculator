@@ -1,3 +1,11 @@
+type FieldRange = {
+  min: number
+  max: number
+  step: number
+  sliderValue: number
+  valueText: string
+}
+
 type NumberFieldProps = {
   id: string
   label: string
@@ -9,6 +17,7 @@ type NumberFieldProps = {
   placeholder?: string
   hint?: string
   error?: string | null
+  range?: FieldRange
 }
 
 export function NumberField({
@@ -22,14 +31,16 @@ export function NumberField({
   placeholder,
   hint,
   error,
+  range,
 }: NumberFieldProps) {
+  const labelId = `${id}-label`
   const hintId = hint ? `${id}-hint` : undefined
   const errorId = error ? `${id}-error` : undefined
   const describedBy = error ? errorId : hintId
 
   return (
     <div className="field">
-      <label className="field__label" htmlFor={id}>
+      <label className="field__label" id={labelId} htmlFor={id}>
         {label}
       </label>
 
@@ -61,6 +72,20 @@ export function NumberField({
           </span>
         ) : null}
       </div>
+
+      {range ? (
+        <input
+          className="field__slider"
+          type="range"
+          min={range.min}
+          max={range.max}
+          step={range.step}
+          value={range.sliderValue}
+          aria-labelledby={labelId}
+          aria-valuetext={range.valueText}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : null}
 
       {error ? (
         <p className="field__error" id={errorId} role="alert">
