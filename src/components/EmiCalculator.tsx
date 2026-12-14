@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { AmortizationTable } from './AmortizationTable'
 import { NumberField } from './NumberField'
 import { ResultSummary } from './ResultSummary'
-import { calculateEmi } from '../lib/emi'
+import { buildSchedule, calculateEmi } from '../lib/emi'
 import {
   describeRange,
   hasErrors,
@@ -45,11 +46,17 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
 
   const errors = validateLoanForm(values)
 
+  const isValid = !hasErrors(errors)
   const principal = toNumber(values.amount)
+  const annualRatePct = toNumber(values.rate)
   const tenureMonths = toTenureMonths(values.tenure, values.tenureUnit)
-  const result = hasErrors(errors)
-    ? null
-    : calculateEmi({ principal, annualRatePct: toNumber(values.rate), tenureMonths })
+
+  const result = isValid ? calculateEmi({ principal, annualRatePct, tenureMonths }) : null
+
+  const schedule = useMemo(
+    () => (isValid ? buildSchedule({ principal, annualRatePct, tenureMonths }) : []),
+    [isValid, principal, annualRatePct, tenureMonths],
+  )
 
   const setField = (field: NumericField) => (value: string) => {
     setValues((previous) => ({ ...previous, [field]: value }))
@@ -120,7 +127,10 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
 
       <div className="calculator__results" aria-live="polite">
         {result ? (
-          <ResultSummary result={result} principal={principal} tenureMonths={tenureMonths} />
+          <>
+            <ResultSummary result={result} principal={principal} tenureMonths={tenureMonths} />
+            <AmortizationTable rows={schedule} />
+          </>
         ) : (
           <p className="results__empty">
             Fill in all three fields to see your monthly EMI and total interest.

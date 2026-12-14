@@ -325,6 +325,95 @@ p {
   }
 }
 
+.schedule {
+  margin-top: var(--space-5);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+}
+
+.schedule__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.schedule__count {
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--c-text-muted);
+}
+
+.schedule__scroll {
+  max-height: 24rem;
+  overflow: auto;
+  border-top: 1px solid var(--c-border);
+}
+
+.schedule__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule__caption {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--c-text-muted);
+}
+
+.schedule__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+  padding: var(--space-2) var(--space-3);
+  text-align: right;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-text-muted);
+  white-space: nowrap;
+}
+
+.schedule__table thead th:first-child {
+  text-align: left;
+}
+
+.schedule__table tbody th,
+.schedule__table tbody td {
+  padding: var(--space-2) var(--space-3);
+  text-align: right;
+  font-family: var(--font-num);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.schedule__table tbody th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.schedule__table tbody tr:nth-child(even) {
+  background: var(--c-bg);
+}
+
+.schedule__table tbody tr:last-child th,
+.schedule__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .toggle {
   flex: 0 0 auto;
   margin: 0;
