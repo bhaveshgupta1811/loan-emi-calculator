@@ -8,6 +8,7 @@ type NumberFieldProps = {
   suffix?: string
   placeholder?: string
   hint?: string
+  error?: string | null
 }
 
 export function NumberField({
@@ -20,8 +21,11 @@ export function NumberField({
   suffix,
   placeholder,
   hint,
+  error,
 }: NumberFieldProps) {
   const hintId = hint ? `${id}-hint` : undefined
+  const errorId = error ? `${id}-error` : undefined
+  const describedBy = error ? errorId : hintId
 
   return (
     <div className="field">
@@ -29,7 +33,7 @@ export function NumberField({
         {label}
       </label>
 
-      <div className="field__control">
+      <div className={`field__control${error ? ' field__control--invalid' : ''}`}>
         {prefix ? (
           <span className="field__affix field__affix--prefix" aria-hidden="true">
             {prefix}
@@ -45,7 +49,8 @@ export function NumberField({
           spellCheck={false}
           value={value}
           placeholder={placeholder}
-          aria-describedby={hintId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
           onChange={(event) => onChange(event.target.value)}
           onBlur={onBlur}
         />
@@ -57,7 +62,11 @@ export function NumberField({
         ) : null}
       </div>
 
-      {hint ? (
+      {error ? (
+        <p className="field__error" id={errorId} role="alert">
+          {error}
+        </p>
+      ) : hint ? (
         <p className="field__hint" id={hintId}>
           {hint}
         </p>

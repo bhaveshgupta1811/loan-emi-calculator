@@ -1,7 +1,12 @@
 import { useState } from 'react'
 import { NumberField } from './NumberField'
-
-export type TenureUnit = 'months' | 'years'
+import {
+  describeRange,
+  tenureFieldFor,
+  toNumber,
+  validateLoanForm,
+  type TenureUnit,
+} from '../lib/validation'
 
 export type LoanFormValues = {
   amount: string
@@ -19,6 +24,12 @@ const DEFAULT_VALUES: LoanFormValues = {
   tenureUnit: 'years',
 }
 
+const UNTOUCHED: Record<NumericField, boolean> = {
+  amount: false,
+  rate: false,
+  tenure: false,
+}
+
 type EmiCalculatorProps = {
   defaultValues?: Partial<LoanFormValues>
   className?: string
@@ -26,14 +37,33 @@ type EmiCalculatorProps = {
 
 export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) {
   const [values, setValues] = useState<LoanFormValues>({ ...DEFAULT_VALUES, ...defaultValues })
+  const [touched, setTouched] = useState<Record<NumericField, boolean>>(UNTOUCHED)
+
+  const errors = validateLoanForm(values)
 
   const setField = (field: NumericField) => (value: string) => {
     setValues((previous) => ({ ...previous, [field]: value }))
   }
 
-  const setTenureUnit = (tenureUnit: TenureUnit) => {
-    setValues((previous) => ({ ...previous, tenureUnit }))
+  const markTouched = (field: NumericField) => () => {
+    setTouched((previous) => ({ ...previous, [field]: true }))
   }
+
+  const setTenureUnit = (tenureUnit: TenureUnit) => {
+    setValues((previous) => {
+      if (previous.tenureUnit === tenureUnit) return previous
+
+      const current = toNumber(previous.tenure)
+      if (!Number.isFinite(current)) {
+        return { ...previous, tenureUnit }
+      }
+
+      const converted = tenureUnit === 'months' ? current * 12 : current / 12
+      return { ...previous, tenureUnit, tenure: String(Math.round(converted * 100) / 100) }
+    })
+  }
+
+  const errorFor = (field: NumericField) => (touched[field] ? errors[field] : null)
 
   return (
     <section className={['calculator', className].filter(Boolean).join(' ')}>
@@ -43,8 +73,11 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
           label="Loan amount"
           prefix="₹"
           placeholder="10,00,000"
+          hint={describeRange('amount')}
           value={values.amount}
+          error={errorFor('amount')}
           onChange={setField('amount')}
+          onBlur={markTouched('amount')}
         />
 
         <NumberField
@@ -52,8 +85,11 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
           label="Interest rate"
           suffix="% p.a."
           placeholder="8.5"
+          hint={describeRange('rate')}
           value={values.rate}
+          error={errorFor('rate')}
           onChange={setField('rate')}
+          onBlur={markTouched('rate')}
         />
 
         <div className="calculator__tenure">
@@ -62,8 +98,11 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
             label="Loan tenure"
             suffix={values.tenureUnit === 'years' ? 'yrs' : 'mo'}
             placeholder="20"
+            hint={describeRange(tenureFieldFor(values.tenureUnit))}
             value={values.tenure}
+            error={errorFor('tenure')}
             onChange={setField('tenure')}
+            onBlur={markTouched('tenure')}
           />
           <TenureUnitToggle value={values.tenureUnit} onChange={setTenureUnit} />
         </div>

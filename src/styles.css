@@ -161,9 +161,24 @@ p {
   user-select: none;
 }
 
+.field__control--invalid {
+  border-color: var(--c-danger);
+}
+
+.field__control--invalid:focus-within {
+  border-color: var(--c-danger);
+  box-shadow: 0 0 0 3px rgb(179 38 30 / 12%);
+}
+
 .field__hint {
   font-size: 0.8125rem;
   color: var(--c-text-muted);
+}
+
+.field__error {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--c-danger);
 }
 
 .toggle {
