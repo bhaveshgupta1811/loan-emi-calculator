@@ -53,6 +53,26 @@ p {
   outline-offset: 2px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 .page {
   max-width: 56rem;
   margin: 0 auto;
@@ -79,7 +99,13 @@ p {
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: var(--space-5);
+  padding: var(--space-4);
+}
+
+@media (min-width: 30rem) {
+  .calculator {
+    padding: var(--space-5);
+  }
 }
 
 .calculator__form {
@@ -319,34 +345,59 @@ p {
   box-shadow: -2px 0 0 0 var(--c-surface);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .split__segment {
-    transition: none;
-  }
-}
-
 .schedule {
   margin-top: var(--space-5);
   border: 1px solid var(--c-border);
   border-radius: 8px;
+  overflow: hidden;
 }
 
 .schedule__summary {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
-  list-style-position: inside;
+  list-style: none;
+}
+
+.schedule__summary::-webkit-details-marker {
+  display: none;
+}
+
+.schedule__title {
+  min-width: 0;
 }
 
 .schedule__count {
+  margin-left: auto;
   font-weight: 400;
   font-size: 0.8125rem;
+  white-space: nowrap;
+  color: var(--c-text-muted);
+}
+
+.schedule__summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--c-text-muted);
+  border-bottom: 2px solid var(--c-text-muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 150ms ease;
+}
+
+.schedule[open] .schedule__summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.schedule__note {
+  padding: 0 var(--space-4) var(--space-3);
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--c-text-muted);
 }
 
@@ -361,14 +412,6 @@ p {
   border-collapse: collapse;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
-}
-
-.schedule__caption {
-  padding: var(--space-3) var(--space-4);
-  text-align: left;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--c-text-muted);
 }
 
 .schedule__table thead th {
@@ -416,6 +459,7 @@ p {
 
 .toggle {
   flex: 0 0 auto;
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: none;

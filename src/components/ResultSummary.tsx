@@ -62,10 +62,12 @@ export function ResultSummary({ result, principal, tenureMonths }: ResultSummary
             className="split__segment split__segment--principal"
             style={{ width: `${principalShare}%` }}
           />
-          <div
-            className="split__segment split__segment--interest"
-            style={{ width: `${interestShare}%` }}
-          />
+          {interestShare > 0 ? (
+            <div
+              className="split__segment split__segment--interest"
+              style={{ width: `${interestShare}%` }}
+            />
+          ) : null}
         </div>
       </figure>
     </div>

@@ -10,22 +10,21 @@ export function AmortizationTable({ rows }: AmortizationTableProps) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <details
-      className="schedule"
-      onToggle={(event) => setIsOpen(event.currentTarget.open)}
-    >
+    <details className="schedule" onToggle={(event) => setIsOpen(event.currentTarget.open)}>
       <summary className="schedule__summary">
-        <span>Repayment schedule</span>
+        <span className="schedule__title">Repayment schedule</span>
         <span className="schedule__count">{rows.length} instalments</span>
       </summary>
 
+      <p className="schedule__note">
+        Interest is charged on the reducing balance, so the interest share of each instalment
+        falls as the loan is repaid. The final instalment settles whatever balance remains, so
+        the loan closes at exactly zero.
+      </p>
+
       <div className="schedule__scroll">
         <table className="schedule__table">
-          <caption className="schedule__caption">
-            Interest is charged on the reducing balance, so the interest share of each
-            instalment falls as the loan is repaid. The final instalment settles whatever
-            balance remains, so the loan closes at exactly zero.
-          </caption>
+          <caption className="sr-only">Month-by-month loan repayment schedule</caption>
 
           <thead>
             <tr>

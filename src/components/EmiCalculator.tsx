@@ -125,17 +125,18 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
         </div>
       </form>
 
-      <div className="calculator__results" aria-live="polite">
-        {result ? (
-          <>
+      <div className="calculator__results">
+        <div aria-live="polite">
+          {result ? (
             <ResultSummary result={result} principal={principal} tenureMonths={tenureMonths} />
-            <AmortizationTable rows={schedule} />
-          </>
-        ) : (
-          <p className="results__empty">
-            Fill in all three fields to see your monthly EMI and total interest.
-          </p>
-        )}
+          ) : (
+            <p className="results__empty">
+              Fill in all three fields to see your monthly EMI and total interest.
+            </p>
+          )}
+        </div>
+
+        {result ? <AmortizationTable rows={schedule} /> : null}
       </div>
     </section>
   )
