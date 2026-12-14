@@ -70,3 +70,155 @@ p {
   margin-top: var(--space-1);
   color: var(--c-text-muted);
 }
+
+.calculator {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-5);
+}
+
+.calculator__form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.calculator__tenure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.calculator__tenure .field {
+  flex: 1 1 12rem;
+}
+
+@media (min-width: 40rem) {
+  .calculator__form {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .calculator__tenure {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 0 var(--space-3);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.field__control:focus-within {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+.field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: var(--space-3) 0;
+  font-family: var(--font-num);
+  font-size: 1rem;
+  color: inherit;
+}
+
+.field__input:focus-visible {
+  outline: none;
+}
+
+.field__input::placeholder {
+  color: #aab1ba;
+}
+
+.field__affix {
+  flex: 0 0 auto;
+  color: var(--c-text-muted);
+  font-size: 0.875rem;
+  user-select: none;
+}
+
+.field__hint {
+  font-size: 0.8125rem;
+  color: var(--c-text-muted);
+}
+
+.toggle {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.toggle__legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.toggle__options {
+  display: flex;
+  gap: var(--space-1);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: var(--space-1);
+}
+
+.toggle__option {
+  padding: var(--space-2) var(--space-4);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--c-text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.toggle__option--active {
+  background: var(--c-surface);
+  color: var(--c-accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 10%);
+}
+
+.toggle__option:has(.toggle__radio:focus-visible) {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 1px;
+}
+
+.toggle__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

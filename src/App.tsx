@@ -1,3 +1,5 @@
+import { EmiCalculator } from './components/EmiCalculator'
+
 export default function App() {
   return (
     <main className="page">
@@ -7,6 +9,8 @@ export default function App() {
           Work out your monthly instalment and the total interest you&rsquo;ll pay.
         </p>
       </header>
+
+      <EmiCalculator />
     </main>
   )
 }
