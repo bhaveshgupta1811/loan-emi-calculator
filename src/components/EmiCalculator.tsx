@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import { NumberField } from './NumberField'
+import { ResultSummary } from './ResultSummary'
+import { calculateEmi } from '../lib/emi'
 import {
   describeRange,
+  hasErrors,
   tenureFieldFor,
   toNumber,
+  toTenureMonths,
   validateLoanForm,
   type TenureUnit,
 } from '../lib/validation'
@@ -40,6 +44,12 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
   const [touched, setTouched] = useState<Record<NumericField, boolean>>(UNTOUCHED)
 
   const errors = validateLoanForm(values)
+
+  const principal = toNumber(values.amount)
+  const tenureMonths = toTenureMonths(values.tenure, values.tenureUnit)
+  const result = hasErrors(errors)
+    ? null
+    : calculateEmi({ principal, annualRatePct: toNumber(values.rate), tenureMonths })
 
   const setField = (field: NumericField) => (value: string) => {
     setValues((previous) => ({ ...previous, [field]: value }))
@@ -107,6 +117,16 @@ export function EmiCalculator({ defaultValues, className }: EmiCalculatorProps) 
           <TenureUnitToggle value={values.tenureUnit} onChange={setTenureUnit} />
         </div>
       </form>
+
+      <div className="calculator__results" aria-live="polite">
+        {result ? (
+          <ResultSummary result={result} principal={principal} tenureMonths={tenureMonths} />
+        ) : (
+          <p className="results__empty">
+            Fill in all three fields to see your monthly EMI and total interest.
+          </p>
+        )}
+      </div>
     </section>
   )
 }
