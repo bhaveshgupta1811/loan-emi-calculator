@@ -8,6 +8,14 @@ type ResultSummaryProps = {
 }
 
 export function ResultSummary({ result, principal, tenureMonths }: ResultSummaryProps) {
+  const interestShare = (result.totalInterest / result.totalPayable) * 100
+  const principalShare = 100 - interestShare
+
+  const splitLabel =
+    `Of the ${formatCurrencyWhole(result.totalPayable)} you repay, ` +
+    `${formatCurrencyWhole(principal)} is principal (${Math.round(principalShare)}%) and ` +
+    `${formatCurrencyWhole(result.totalInterest)} is interest (${Math.round(interestShare)}%).`
+
   return (
     <div className="results">
       <div className="results__headline">
@@ -20,13 +28,19 @@ export function ResultSummary({ result, principal, tenureMonths }: ResultSummary
 
       <dl className="results__grid">
         <div className="stat">
-          <dt className="stat__label">Principal</dt>
+          <dt className="stat__label">
+            <span className="stat__swatch stat__swatch--principal" aria-hidden="true" />
+            Principal
+          </dt>
           <dd className="stat__value">{formatCurrencyWhole(principal)}</dd>
         </div>
 
         <div className="stat">
-          <dt className="stat__label">Total interest</dt>
-          <dd className="stat__value stat__value--interest">
+          <dt className="stat__label">
+            <span className="stat__swatch stat__swatch--interest" aria-hidden="true" />
+            Total interest
+          </dt>
+          <dd className="stat__value">
             {formatCurrencyWhole(result.totalInterest)}
             <span className="stat__aside">{formatCompact(result.totalInterest)}</span>
           </dd>
@@ -37,6 +51,23 @@ export function ResultSummary({ result, principal, tenureMonths }: ResultSummary
           <dd className="stat__value">{formatCurrencyWhole(result.totalPayable)}</dd>
         </div>
       </dl>
+
+      <figure className="split">
+        <figcaption className="split__caption">
+          Interest is {Math.round(interestShare)}% of everything you repay
+        </figcaption>
+
+        <div className="split__bar" role="img" aria-label={splitLabel}>
+          <div
+            className="split__segment split__segment--principal"
+            style={{ width: `${principalShare}%` }}
+          />
+          <div
+            className="split__segment split__segment--interest"
+            style={{ width: `${interestShare}%` }}
+          />
+        </div>
+      </figure>
     </div>
   )
 }
